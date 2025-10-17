@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Week {
+  id          String    @id @default(cuid())
+  startDate   DateTime
+  endDate     DateTime
+  totalHours  Float     @default(0)
+  aiSummary   String?
+  dailyLogs   DailyLog[]
+  createdAt   DateTime  @default(now())
+}
+
+model DailyLog {
+  id            String   @id @default(cuid())
+  weekId        String
+  week          Week     @relation(fields: [weekId], references: [id])
+  date          DateTime
+  commitMessage String
+  notes         String?
+  renderedHours Float
+  createdAt     DateTime @default(now())
+}
